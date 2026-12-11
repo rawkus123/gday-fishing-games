@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fishing Games">
+<meta name="theme-color" content="#10282e">
+<link rel="apple-touch-icon" href="hub/icon-lure-and-strike-256.png">
+<title>Games · G'Day Fishing</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hub.css">
+<script defer src="assets/lure-strike-v1/pack.js"></script>
+<script defer src="assets/lure-strike-fish-v1/pack.js"></script>
+<script defer src="assets/arcade-fishing-v1/pack.js"></script>
+  <script defer src="assets/arcade-species-v1/pack.js"></script>
+  <script defer src="assets/catch-items-v1/pack.js"></script>
+  <script defer src="assets/four-rods-v1/pack.js"></script>
+<script defer src="rules.js"></script>
+<script defer src="scene.js"></script>
+<script defer src="play.js"></script>
+<script defer src="hub.js"></script>
+</head>
+<body>
+<main>
+  <section id="hub" aria-labelledby="games-title">
+    <h1 id="games-title">GAMES</h1>
+    <nav id="games" aria-label="Games">
+      <button data-game="lure" aria-pressed="false">
+        <img src="hub/icon-lure-and-strike-256.png" alt="" width="64" height="64">
+        <span><strong>Lure &amp; Strike</strong><span>Tempt the fish, then strike</span></span>
+      </button>
+      <button data-game="arcade" aria-pressed="false">
+        <img src="hub/icon-arcade-fishing-256.png" alt="" width="64" height="64">
+        <span><strong>Arcade Fishing</strong><span>Drop the hook, beat the clock</span></span>
+      </button>
+      <button data-game="rods" aria-pressed="false">
+        <img src="hub/icon-four-rods-256.png" alt="" width="64" height="64">
+        <span><strong>Four Rods</strong><span>Watch the rods, pick the bite</span></span>
+      </button>
+    </nav>
+    <input id="premium" type="checkbox" checked hidden>
+  </section>
+  <section id="game" aria-labelledby="game-title">
+    <button id="back-to-hub" type="button">‹ Games</button>
+    <div class="setup">
+      <div class="actions round-only" aria-label="Round controls">
+        <button id="start" class="primary">Start round</button>
+        <button id="pause" disabled>Pause</button>
+        <button id="return-menu">Menu</button>
+      </div>
+    </div>
+    <div class="play">
+      <div class="hud round-only"><span id="time">Ready</span><span id="score">0 pts</span></div>
+      <div class="playfield">
+        <canvas id="scene" width="272" height="480" tabindex="-1" aria-label="Fishing playfield. Equivalent game controls are below."></canvas>
+        <div id="judgment" role="status" aria-atomic="true"></div>
+        <div id="game-menu">
+          <div class="menu-panel" id="menu-home">
+            <h2 id="game-title">Lure &amp; Strike</h2>
+            <button id="new-game" class="primary" data-panel="new">New Game</button>
+            <button id="how-to-play" data-panel="help">How to play</button>
+            <button data-panel="settings">Settings</button>
+            <button data-panel="leaderboards">Leaderboards</button>
+            <p id="locked-message" hidden>Enable the Premium demo to play.</p>
+          </div>
+          <div class="menu-panel" id="menu-new" hidden>
+            <h3>New Game</h3>
+            <div id="settings">
+              <label>Mode <select id="mode"></select></label>
+              <label>Difficulty <select id="difficulty"></select></label>
+              <label id="aim-row" hidden>Aim <select id="aim"><option value="swing">Timed swing</option><option value="drag">Drag and release</option></select></label>
+            </div>
+            <p id="best"></p>
+            <button id="begin" class="primary">Start round</button>
+            <button data-panel="home">Back</button>
+          </div>
+          <div class="menu-panel" id="menu-help" hidden>
+            <h3 id="help-title" tabindex="-1">How to play</h3>
+            <ul data-help="lure">
+              <li>Watch how the fish moves, then respond.</li>
+              <li>When its head snaps twice, <strong>tap</strong> on the second snap.</li>
+              <li>When it sweeps down low, <strong>swipe up</strong>.</li>
+              <li>A quick nip is a fake. <strong>Wait.</strong></li>
+              <li>Challenge ends after three mistakes. The gap between moves gets shorter as you score.</li>
+              <li>Practice names each move while you learn.</li>
+            </ul>
+            <ul data-help="arcade" hidden>
+              <li><strong>Tap</strong> when the swinging line points where you want to cast. With Drag and release, <strong>drag to aim</strong> and <strong>let go to drop</strong>.</li>
+              <li>Deeper fish are worth more. Heavy catches take longer to reel in.</li>
+              <li>Bank three fish to earn a charge for Double Hook or Slow Motion.</li>
+              <li>Catch drifting treasure for points or powers. A chest gives you a spear that catches everything in its path.</li>
+              <li>Score attack lasts 75 seconds. Practice has no timer.</li>
+            </ul>
+            <ul data-help="rods" hidden>
+              <li>Fish swim up to your rods. <strong>Tap</strong> a rod to walk to it.</li>
+              <li>A small twitch of the tip is a nibble. <strong>Wait</strong> for the deep bend.</li>
+              <li>When the rod you’re at bends hard, <strong>swipe up</strong> or press <strong>Strike</strong>.</li>
+              <li>Classic gives you three chances. Timed lasts 90 seconds.</li>
+              <li>Practice teaches each kind of bite.</li>
+            </ul>
+            <button data-panel="home">Back</button>
+          </div>
+          <div class="menu-panel" id="menu-settings" hidden>
+            <h3>Settings</h3>
+            <label class="check"><input id="large" type="checkbox"> Larger visual cues</label>
+            <label class="check"><input id="motion" type="checkbox"> Reduce motion</label>
+            <label class="check"><input id="sound" type="checkbox"> Sound cues</label>
+            <label class="check"><input id="vibrate" type="checkbox"> Vibration cues</label>
+            <button id="reset" type="button">Reset local bests…</button>
+            <button data-panel="home">Back</button>
+          </div>
+          <div class="menu-panel" id="menu-leaderboards" hidden>
+            <h3 id="leaderboard-title" tabindex="-1">Leaderboards</h3>
+            <p>Personal bests on this device</p>
+            <div id="leaderboard-scores"></div>
+            <button data-panel="home">Back</button>
+          </div>
+        </div>
+      </div>
+      <p id="art" class="round-only"></p>
+      <p id="signal" class="round-only" role="status"></p>
+      <p id="note" class="round-only" role="status" aria-live="polite"></p>
+      <div id="controls" class="actions round-only" aria-label="Game controls"></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

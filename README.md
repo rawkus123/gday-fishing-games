@@ -1,2 +1,5 @@
-# gday-fishing-games
-gday-fishing-games
+# Fishing Games
+
+Test build of three fishing minigames by G'Day Fishing.
+
+(c) Ridkitech. All rights reserved.
